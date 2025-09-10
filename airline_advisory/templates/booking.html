@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Flight Booking{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-xl">
+    <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">Book Your Flight</h2>
+
+    {% if message %}
+    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+        <strong class="font-bold">Success!</strong>
+        <span class="block sm:inline">{{ message }}</span>
+    </div>
+    {% endif %}
+
+    <form action="{{ url_for('booking') }}" method="POST" class="space-y-6">
+        <div>
+            <label for="origin" class="block text-lg font-medium text-gray-700 mb-2">Origin</label>
+            <input type="text" id="origin" name="origin" placeholder="e.g., Delhi" list="cities" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg" required>
+            <datalist id="cities">
+                {% for dest in destinations %}
+                <option value="{{ dest.name }}"></option>
+                {% endfor %}
+            </datalist>
+        </div>
+        <div>
+            <label for="destination" class="block text-lg font-medium text-gray-700 mb-2">Destination</label>
+            <input type="text" id="destination" name="destination" placeholder="e.g., Mumbai" list="cities" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg" required>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label for="departure_date" class="block text-lg font-medium text-gray-700 mb-2">Departure Date</label>
+                <input type="date" id="departure_date" name="departure_date" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg" required>
+            </div>
+            <div>
+                <label for="return_date" class="block text-lg font-medium text-gray-700 mb-2">Return Date (Optional)</label>
+                <input type="date" id="return_date" name="return_date" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg">
+            </div>
+        </div>
+        <div>
+            <label for="passengers" class="block text-lg font-medium text-gray-700 mb-2">Number of Passengers</label>
+            <input type="number" id="passengers" name="passengers" min="1" value="1" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg" required>
+        </div>
+        <div>
+            <button type="submit" class="w-full bg-blue-700 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-blue-800 transition duration-300 ease-in-out transform hover:scale-105">Search Flights</button>
+        </div>
+    </form>
+
+    {% if search_performed %}
+    <div class="mt-12">
+        <h3 class="text-3xl font-bold text-gray-800 mb-6 text-center">Available Flights for Your Search</h3>
+        {% if flights %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm">
+                <thead>
+                    <tr class="bg-blue-100 text-blue-700 uppercase text-sm leading-normal">
+                        <th class="py-3 px-6 text-left rounded-tl-lg">Flight No.</th>
+                        <th class="py-3 px-6 text-left">Route</th>
+                        <th class="py-3 px-6 text-left">Departure</th>
+                        <th class="py-3 px-6 text-left">Arrival</th>
+                        <th class="py-3 px-6 text-left">Price</th>
+                        <th class="py-3 px-6 text-center rounded-tr-lg">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-700 text-base">
+                    {% for flight in flights %}
+                    <tr class="border-b border-gray-200 hover:bg-gray-50">
+                        <td class="py-4 px-6 font-medium">{{ flight.id }}</td>
+                        <td class="py-4 px-6">{{ flight.route }}</td>
+                        <td class="py-4 px-6">{{ flight.departure }}</td>
+                        <td class="py-4 px-6">{{ flight.arrival }}</td>
+                        <td class="py-4 px-6 font-bold text-blue-600">{{ flight.price }}</td>
+                        <td class="py-4 px-6 text-center">
+                            <form action="{{ url_for('confirm_booking') }}" method="POST">
+                                <input type="hidden" name="flight_id" value="{{ flight.id }}">
+                                <input type="hidden" name="route" value="{{ flight.route }}">
+                                <input type="hidden" name="departure" value="{{ flight.departure }}">
+                                <input type="hidden" name="arrival" value="{{ flight.arrival }}">
+                                <input type="hidden" name="price" value="{{ flight.price }}">
+                                <input type="hidden" name="passengers" value="{{ request.form['passengers'] if request.method == 'POST' else '1' }}">
+                                <button type="submit" class="bg-green-600 text-white py-2 px-4 rounded-full text-sm hover:bg-green-700 transition duration-300">Book This Flight</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-center text-gray-600">No flights found for your search criteria. Please try different dates or destinations.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

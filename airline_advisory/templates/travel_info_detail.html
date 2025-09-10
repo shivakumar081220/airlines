@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ info.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-xl text-center">
+    <span class="text-blue-700 text-6xl mb-6 inline-block">📝</span> <!-- Generic icon -->
+    <h2 class="text-4xl font-bold text-gray-800 mb-4">{{ info.name }}</h2>
+    <p class="text-lg text-gray-700 mb-8 leading-relaxed">{{ info.long_desc }}</p>
+    
+    <div class="mt-8">
+        <a href="{{ url_for('travel_info') }}" class="inline-block bg-blue-600 text-white font-bold py-2 px-6 rounded-full shadow-md hover:bg-blue-700 transition duration-300">
+            ← Back to Travel Information
+        </a>
+    </div>
+</div>
+{% endblock %}

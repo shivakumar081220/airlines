@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-xl">
+    <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">Services We Offer</h2>
+    <p class="text-lg text-gray-700 mb-8 text-center">At SkyConnect, we strive to make your journey as comfortable and enjoyable as possible with a range of premium services. Click on any service to learn more!</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for service in services %}
+        <a href="{{ url_for('service_detail', id=service.id) }}" class="block transform transition-transform duration-300 hover:scale-105">
+            <div class="flex flex-col items-center justify-center p-6 bg-blue-50 rounded-lg shadow-md hover:shadow-lg h-full text-center">
+                <span class="text-blue-600 text-5xl mb-4">{{ service.icon }}</span>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-2">{{ service.name }}</h3>
+                <p class="text-gray-600 text-base">{{ service.short_desc }}</p>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    <div class="mt-8 text-center">
+        <p class="text-gray-600">For more details on any service, please contact our customer support.</p>
+    </div>
+</div>
+{% endblock %}

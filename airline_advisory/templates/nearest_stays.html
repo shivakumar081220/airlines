@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Nearest Stays{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto bg-white p-8 rounded-lg shadow-xl">
+    <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">Nearest Stays for Destinations</h2>
+    <p class="text-lg text-gray-700 mb-8 text-center">Enter a destination to find nearby accommodations.</p>
+
+    <form action="{{ url_for('nearest_stays') }}" method="GET" class="mb-10 flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+        <label for="destination_name" class="sr-only">Destination Name</label>
+        <input type="text" id="destination_name" name="destination_name" placeholder="e.g., Paris" class="flex-grow px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg" required>
+        <button type="submit" class="bg-blue-700 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-blue-800 transition duration-300 ease-in-out transform hover:scale-105">Find Stays</button>
+    </form>
+
+    {% for destination_id, stays in stays_data.items() %}
+    <div class="mb-10">
+        <h3 class="text-3xl font-bold text-gray-800 mb-6 capitalize">{{ destination_id.replace('_', ' ') }}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for stay in stays %}
+            <div class="bg-blue-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">{{ stay.name }}</h4>
+                <p class="text-gray-600 mb-1"><span class="font-medium">Address:</span> {{ stay.address }}</p>
+                <p class="text-gray-600 mb-1"><span class="font-medium">Price Range:</span> {{ stay.price_range }}</p>
+                <p class="text-gray-600"><span class="font-medium">Rating:</span> {{ stay.rating }} ⭐</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="mt-8 text-center">
+        <p class="text-gray-600">Don't see your desired destination? Contact us for personalized recommendations!</p>
+    </div>
+</div>
+{% endblock %}

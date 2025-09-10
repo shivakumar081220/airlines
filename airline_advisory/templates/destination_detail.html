@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ destination.name }} - Destination Guide{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-xl">
+    <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">{{ destination.name }}</h2>
+    <div class="mb-8">
+        <img src="{{ url_for('static', filename='images/' + destination.image) }}" alt="{{ destination.name }}" class="w-full h-80 object-cover rounded-lg shadow-md mb-6">
+        <p class="text-lg text-gray-700 leading-relaxed">{{ destination.description }}</p>
+    </div>
+
+    <div class="space-y-6">
+        <h3 class="text-3xl font-bold text-gray-800 mt-10 mb-6">Things to Do in {{ destination.name }}</h3>
+        <ul class="list-disc list-inside text-lg text-gray-700 space-y-2 pl-4">
+            {% for item in destination.things_to_do %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3 class="text-3xl font-bold text-gray-800 mt-10 mb-6">Nearest Stays</h3>
+        <p class="text-lg text-gray-700">Find comfortable accommodations near {{ destination.name }}:</p>
+        <a href="{{ url_for('nearest_stays') }}?destination_name={{ destination.name }}" class="inline-block bg-blue-600 text-white py-2 px-6 rounded-full text-lg hover:bg-blue-700 transition duration-300">View Stays</a>
+    </div>
+
+    <div class="mt-10 text-center">
+        <a href="{{ url_for('home') }}" class="text-blue-600 hover:underline text-lg">← Back to Destinations</a>
+    </div>
+</div>
+{% endblock %}
